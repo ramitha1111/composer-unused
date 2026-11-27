@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "validate-phar.yml"
+# Estimated savings: ~2 min/run
+#
 name: "Validate Phar"
 
 on:
@@ -8,6 +13,10 @@ on:
       - main
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   COMPOSER_VERSION: "^2.1"
   PHP_EXTENSIONS: "mbstring, ds"
