@@ -90,7 +90,7 @@ jobs:
     runs-on: "blacksmith-4vcpu-ubuntu-2204"
 
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         php-version: [ "8.3", "8.4", "8.5", "8.6" ]
         include:
